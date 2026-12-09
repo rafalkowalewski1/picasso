@@ -5285,6 +5285,26 @@ def adjust_widget_size(
     widget.resize(intended_width, intended_height)
 
 
+def fit_button_labels(widget: QtWidgets.QWidget) -> None:
+    """Keep the labels of the push buttons in ``widget`` whole.
+
+    The theme's stylesheet gives the buttons of dialogs a minimum
+    width, which Qt layouts use instead of the width of the label; a
+    message box, which takes the smallest width of its layout, then
+    cuts long labels off. Call this after adding the buttons and before
+    showing ``widget``.
+
+    Parameters
+    ----------
+    widget : QtWidgets.QWidget
+        The message box or dialog.
+    """
+    for button in widget.findChildren(QtWidgets.QPushButton):
+        # sizeHint polishes the button first, which applies the
+        # stylesheet's minimum width that is replaced here
+        button.setMinimumWidth(button.sizeHint().width())
+
+
 def _confirm_overwrite(parent: QtWidgets.QWidget | None, path: str) -> bool:
     """Ask whether to overwrite the existing file or folder ``path``."""
     box = QtWidgets.QMessageBox(parent)

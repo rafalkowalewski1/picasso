@@ -24835,6 +24835,7 @@ class Window(QtWidgets.QMainWindow):
             box.setDefaultButton(undo_button)
         dont_show = QtWidgets.QCheckBox("Don't show again")
         box.setCheckBox(dont_show)
+        lib_qt.fit_button_labels(box)
         box.exec()
         if dont_show.isChecked():
             settings = io.load_user_settings()

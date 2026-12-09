@@ -417,7 +417,7 @@ def show_plugin_updates(
     """
     from PyQt6 import QtWidgets
 
-    from . import plugins
+    from . import lib_qt, plugins
 
     box = QtWidgets.QMessageBox(
         QtWidgets.QMessageBox.Icon.Information,
@@ -447,6 +447,7 @@ def show_plugin_updates(
         "Skip These Versions", QtWidgets.QMessageBox.ButtonRole.ActionRole
     )
     box.addButton(QtWidgets.QMessageBox.StandardButton.Close)
+    lib_qt.fit_button_labels(box)
     box.exec()
     if review_btn is not None and box.clickedButton() is review_btn:
         from .gui import plugins_loader
@@ -517,6 +518,8 @@ def setup_gui_update_check(  # noqa: C901
     def _show_dialog(latest_version):
         import webbrowser
 
+        from . import lib_qt
+
         msg = get_update_url()
         # if one-click-installer is used, allow the user to open the release
         # page
@@ -550,6 +553,7 @@ def setup_gui_update_check(  # noqa: C901
                 QtWidgets.QMessageBox.ButtonRole.ActionRole,
             )
             box.addButton(QtWidgets.QMessageBox.StandardButton.Close)
+            lib_qt.fit_button_labels(box)
             box.exec()
             if install_btn is not None and box.clickedButton() == install_btn:
                 install_update_from_gui(parent)
@@ -1328,6 +1332,8 @@ def report_unfinished_install(parent=None) -> None:
 
     from PyQt6 import QtWidgets
 
+    from . import lib_qt
+
     box = QtWidgets.QMessageBox(
         QtWidgets.QMessageBox.Icon.Warning,
         "Update not installed",
@@ -1341,6 +1347,7 @@ def report_unfinished_install(parent=None) -> None:
         "Open in Browser", QtWidgets.QMessageBox.ButtonRole.ActionRole
     )
     box.addButton(QtWidgets.QMessageBox.StandardButton.Close)
+    lib_qt.fit_button_labels(box)
     box.exec()
     if box.clickedButton() == open_button:
         webbrowser.open(URL_LATEST_RELEASE)

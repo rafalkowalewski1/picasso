@@ -11252,6 +11252,7 @@ class Window(QtWidgets.QMainWindow):
             )
         else:
             inspect = None
+        lib_qt.fit_button_labels(message)
         message.exec()
         if inspect is not None and message.clickedButton() is inspect:
             self.inspect_calibration_beads()
