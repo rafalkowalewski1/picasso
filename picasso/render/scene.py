@@ -6,7 +6,7 @@ Compose rendered scenes: parallel per-channel rendering, contrast
 scaling, colormaps and multi-channel blending.
 
 :authors: Joerg Schnitzbauer, Rafal Kowalewski
-:copyright: Copyright (c) 2015-2026 Jungmann Lab, MPI of Biochemistry
+:copyright: Copyright (c) 2016-2026 Jungmann Lab, MPI of Biochemistry
 """
 
 from __future__ import annotations

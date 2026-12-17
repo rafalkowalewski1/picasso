@@ -6,7 +6,7 @@ Data analysis of localization lists.
 
 :authors: Joerg Schnitzbauer, Maximilian Thomas Strauss,
     Rafal Kowalewski
-:copyright: Copyright (c) 2015-2026 Jungmann Lab, MPI of Biochemistry
+:copyright: Copyright (c) 2016-2026 Jungmann Lab, MPI of Biochemistry
 """
 
 from __future__ import annotations

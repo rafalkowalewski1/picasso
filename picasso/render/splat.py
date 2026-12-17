@@ -7,7 +7,7 @@ images. ``_RenderColumns`` carries the per-localization arrays and the
 ``_render_*`` functions dispatch per blur method (CPU backend).
 
 :authors: Joerg Schnitzbauer, Rafal Kowalewski
-:copyright: Copyright (c) 2015-2026 Jungmann Lab, MPI of Biochemistry
+:copyright: Copyright (c) 2016-2026 Jungmann Lab, MPI of Biochemistry
 """
 
 from __future__ import annotations

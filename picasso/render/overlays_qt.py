@@ -6,7 +6,7 @@ Qt drawing on rendered images (QImage): picks, points, scale bar,
 legend, minimap and rotation widgets, plus PDF/SVG export.
 
 :authors: Joerg Schnitzbauer, Rafal Kowalewski
-:copyright: Copyright (c) 2015-2026 Jungmann Lab, MPI of Biochemistry
+:copyright: Copyright (c) 2016-2026 Jungmann Lab, MPI of Biochemistry
 """
 
 from __future__ import annotations

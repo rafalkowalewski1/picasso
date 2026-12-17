@@ -15,7 +15,7 @@ sys.path.insert(0, _ROOT)
 # -- Project information -----------------------------------------------------
 
 project = "Picasso"
-copyright = "2019-2026, Jungmann Lab"
+copyright = "2016-2026, Jungmann Lab"
 author = "Jungmann Lab"
 
 # Read the version from picasso/version.py rather than importing the

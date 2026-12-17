@@ -159,7 +159,10 @@ def test_each_license_of_adapted_code_is_referenced():
     root = Path(__file__).resolve().parent.parent
     sources = "\n".join(
         path.read_text("utf-8")
-        for path in [root / "readme.rst", *(root / "picasso").rglob("*.py")]
+        for path in [
+            root / "docs" / "getting-started" / "citing.rst",
+            *(root / "picasso").rglob("*.py"),
+        ]
     )
     for license_file in (root / "LICENSES").glob("*.txt"):
         assert f"LICENSES/{license_file.name}" in sources, license_file.name

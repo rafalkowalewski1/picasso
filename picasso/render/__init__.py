@@ -19,7 +19,7 @@ in 2D and 3D), ``tracks`` (single-particle tracks), ``color_vision``
 ``render.<name>`` keeps working unchanged.
 
 :authors: Joerg Schnitzbauer, Rafal Kowalewski
-:copyright: Copyright (c) 2015-2026 Jungmann Lab, MPI of Biochemistry
+:copyright: Copyright (c) 2016-2026 Jungmann Lab, MPI of Biochemistry
 """
 
 # Every name imported below stays available as ``render.<name>`` (the

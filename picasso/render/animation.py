@@ -5,7 +5,7 @@ picasso.render.animation
 Build animations (video files) from sequences of rendered scenes.
 
 :authors: Rafal Kowalewski, Joerg Schnitzbauer
-:copyright: Copyright (c) 2015-2026 Jungmann Lab, MPI of Biochemistry
+:copyright: Copyright (c) 2016-2026 Jungmann Lab, MPI of Biochemistry
 """
 
 from __future__ import annotations
