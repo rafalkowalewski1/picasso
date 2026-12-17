@@ -606,6 +606,19 @@ def test_other_instances_of_this_installation(monkeypatch, tmp_path):
     assert updater.other_instances() == ["localize"]
 
 
+@pytest.mark.parametrize("name", ["Registry", "MemCompression"])
+def test_system_processes_are_not_other_instances(monkeypatch, tmp_path, name):
+    """Windows reports these without a path; a shortcut starts Picasso in
+    the installation folder, where they looked like Picasso programs."""
+    import psutil
+
+    monkeypatch.setattr(sys, "executable", str(tmp_path / "picassow.exe"))
+    monkeypatch.chdir(tmp_path)
+    processes = [_Process(1001, name, [])]
+    monkeypatch.setattr(psutil, "process_iter", lambda attrs: processes)
+    assert updater.other_instances() == []
+
+
 def test_get_latest_version_reads_the_release(monkeypatch):
     monkeypatch.setattr(updater, "get_latest_version", _get_latest_version)
     monkeypatch.setattr(

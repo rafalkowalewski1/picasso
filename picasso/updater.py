@@ -1038,7 +1038,12 @@ def other_instances() -> list[str]:
         names = []
         for process in psutil.process_iter(["pid", "exe", "cmdline"]):
             exe = process.info["exe"]
-            if not exe or process.info["pid"] in own:
+            # Windows lists system processes such as "Registry" by name
+            # only, which would be taken for a file in the current folder:
+            # the installation folder if started from a shortcut
+            if not exe or not os.path.isabs(exe):
+                continue
+            if process.info["pid"] in own:
                 continue
             if _normalized_dir(exe) != folder:
                 continue
@@ -1434,7 +1439,8 @@ def _install_prepared(update: PreparedUpdate, parent) -> None:
             "Install update",
             "Please close the other Picasso programs first: "
             + ", ".join(sorted(set(others)))
-            + ".",
+            + ".\n\nThis window closes by itself when the update is"
+            " installed.",
             message_box.StandardButton.Retry
             | message_box.StandardButton.Cancel,
         )

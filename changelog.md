@@ -1,6 +1,10 @@
 # Changelog
 
-Last change: 16-DEC-2026 CET
+Last change: 17-DEC-2026 CET
+
+## 1.0.1
+
+- Fixed *Install Now* on Windows, which asked to close other Picasso programs although none was running, so that the update could not be installed. **If you have 1.0.0 on Windows, please download and run the installer of this version by hand**; later updates will install with one click.
 
 ## 1.0.0
 
