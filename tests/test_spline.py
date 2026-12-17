@@ -250,6 +250,19 @@ class TestTemplateHelpers:
         assert z_center == 3
         assert eff_sigma == pytest.approx(1.2, abs=0.1)
 
+    @pytest.mark.parametrize(
+        "shape, order", [((7, 7, 7), 3), ((4, 7, 5), 3), ((7, 5, 3), 2)]
+    )
+    def test_zoom_separable_matches_scipy(self, shape, order):
+        from scipy.ndimage import zoom
+
+        volume = np.random.default_rng(0).normal(size=shape)
+        np.testing.assert_allclose(
+            spline._zoom_separable(volume, 20, order),
+            zoom(volume, 20, order=order, mode="nearest"),
+            atol=1e-12,
+        )
+
     def test_register_and_average_centers_beads(self):
         box, nz = BOX, 3
         yy, xx = np.mgrid[0:box, 0:box]

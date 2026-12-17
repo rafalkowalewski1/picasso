@@ -848,6 +848,22 @@ def _fft_cross_correlation(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return np.fft.fftshift(cc)
 
 
+def _zoom_separable(volume: np.ndarray, zoom: int, order: int) -> np.ndarray:
+    """``scipy.ndimage.zoom(volume, zoom, order=order, mode="nearest")``,
+    computed one axis at a time.
+
+    Spline interpolation on a grid is separable, so the zoom is one small
+    matrix product per axis (the matrix is the zoomed identity) instead of
+    ``(order + 1) ** ndim`` terms per output voxel. The result is the same up
+    to rounding, much faster for a small window and a large ``zoom``."""
+    for ax, n in enumerate(volume.shape):
+        weights = _ndi_zoom(np.eye(n), (zoom, 1), order=order, mode="nearest")
+        volume = np.moveaxis(
+            np.tensordot(weights, volume, axes=(1, ax)), 0, ax
+        )
+    return volume
+
+
 def _subpixel_shift(
     cc: np.ndarray,
     max_shift: np.ndarray,
@@ -889,7 +905,7 @@ def _subpixel_shift(
     win_center = ip - wlo
     order = int(min(3, min(window.shape) - 1))
     if order >= 2:
-        zoomed = _ndi_zoom(window, upsample, order=order, mode="nearest")
+        zoomed = _zoom_separable(window, upsample, order)
         zshape = zoomed.shape
         peak = np.unravel_index(int(np.argmax(zoomed)), zshape)
         # zoom (grid_mode=False) maps corners to corners: the input coordinate
