@@ -3,7 +3,8 @@ Installation
 
 Picasso runs on Windows, macOS and Linux. Several installation modes are available:
 
-- **One-click installer** if you only want to use the Picasso GUI.
+- **One-click installer** if you want the Picasso programs and command line
+  without installing Python (Windows and Apple Silicon Macs).
 - **PyPI** if you also want to use Picasso in your own Python scripts.
 - **Developer installation** if you want to change Picasso's code.
 

@@ -45,7 +45,7 @@ A collection of tools for painting super-resolution images, covering single-mole
 Installation
 ------------
 
-**Just the GUI** (Windows, macOS): download the one-click installer from the `latest release <https://github.com/jungmannlab/picasso/releases/latest>`__.
+**One-click installer** (Windows, macOS on Apple Silicon): download it from the `latest release <https://github.com/jungmannlab/picasso/releases/latest>`__. It installs all Picasso programs and the ``picasso`` command line, no Python needed.
 
 **As a Python package** (Windows, macOS, Linux):
 
@@ -85,11 +85,12 @@ Please post feature requests and bug reports on the `issue tracker <https://gith
 
 .. SYNC-START: contributions
 
-Contributions & Copyright
--------------------------
+Authors and license
+-------------------
 
-| Contributors: Rafal Kowalewski, Maximilian Strauss, Joerg Schnitzbauer, Heinrich Grabmayr, Adrian Przybylski, Alexander Auer and `others <https://github.com/jungmannlab/picasso/graphs/contributors>`__ 
-| Copyright (c) 2015-2026 Jungmann Lab, Max Planck Institute of Biochemistry
+Picasso is developed by the `Jungmann Lab <https://jungmannlab.org>`__ at the Max Planck Institute of Biochemistry. Its main authors are Rafal Kowalewski, Maximilian Strauss, Joerg Schnitzbauer with contributions from `many others <https://github.com/jungmannlab/picasso/graphs/contributors>`__.
+
+Picasso is free software under the `MIT license <https://github.com/jungmannlab/picasso/blob/master/LICENSE.txt>`__. Copyright (c) 2016-2026 Jungmann Lab, Max Planck Institute of Biochemistry.
 
 .. SYNC-END: contributions
 
@@ -103,6 +104,7 @@ If you use Picasso in your research, please cite our Nature Protocols publicatio
 | J. Schnitzbauer*, M.T. Strauss*, T. Schlichthaerle, F. Schueder, R. Jungmann
 | Super-Resolution Microscopy with DNA-PAINT
 | Nature Protocols (2017). 12: 1198-1228 DOI: `10.1038/nprot.2017.024 <https://doi.org/10.1038/nprot.2017.024>`__
+|
 
 Many of the functionalities provided by Picasso were published independently, please also cite the respective publications:
 
